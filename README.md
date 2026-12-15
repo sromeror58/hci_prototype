@@ -84,19 +84,18 @@ GitHub Actions is set up to publish the production build to GitHub Pages from th
 
 **Pages address:** [https://sromeror58.github.io/hci_prototype/](https://sromeror58.github.io/hci_prototype/)
 
-That is the project-site address for this repository. It serves the prototype only after **Deploy static content to Pages** has succeeded on `main` and Pages is set to build with GitHub Actions. Until then, the address does not load the app. The repository page itself is not the running prototype.
+That is the project-site address for this repository. It does not load the prototype yet. The first workflow run built the site, then stopped at **Setup Pages** because GitHub Pages is not set to deploy from GitHub Actions. The repository page itself is not the running prototype.
 
-To publish or update the site:
+To publish the site:
 
-1. Push `main` to GitHub. The workflow file is `.github/workflows/deploy.yml`.
-2. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Open the **Actions** tab and wait until **Deploy static content to Pages** finishes.
-4. The workflow summary and **Settings → Pages** show the published URL.
-5. Open that URL in a private browser window. No account and no install are required.
+1. Open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+2. On the [Actions tab](https://github.com/sromeror58/hci_prototype/actions), re-run **Deploy static content to Pages**. The workflow file is `.github/workflows/deploy.yml`. Later pushes to `main` start it automatically.
+3. When the workflow succeeds, **Settings → Pages** shows the published URL.
+4. Open that URL in a private browser window. No account and no install are required.
 
 The workflow sets the Vite base path from the repository name (`/hci_prototype/` for this repository). The same fallback is in `vite.config.ts`. Change `VITE_BASE_PATH` there only if you build locally for a differently named repository. Routes use a hash (`/#/courses/hci/overview`), so refreshing a course page still loads the app.
 
-Direct entry points on the published site:
+Once that workflow succeeds, these addresses open the main screens:
 
 - [My Courses](https://sromeror58.github.io/hci_prototype/#/)
 - [HCI overview](https://sromeror58.github.io/hci_prototype/#/courses/hci/overview)
